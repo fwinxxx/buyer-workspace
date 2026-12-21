@@ -1,0 +1,364 @@
+:root {
+  font-family: 'Inter Variable', Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --ink: #152039;
+  --muted: #596980;
+  --secondary: #41516b;
+  --blue: #2056df;
+  --hover: #1646c4;
+  --soft: #edf3ff;
+  --line: #dfe5ee;
+  --canvas: #f3f6fa;
+  --gutter: clamp(24px, 4.7vw, 80px);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #acb9cc transparent;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  caret-color: var(--blue);
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button,
+a,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+button:disabled {
+  cursor: wait;
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  flex-shrink: 0;
+  stroke-width: 1.85;
+}
+::selection {
+  background: #c4d6ff;
+  color: #0e316e;
+}
+:focus-visible {
+  outline: 3px solid #5389ff;
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.container {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.masthead,
+.identity,
+.profile,
+.title,
+.titlebar,
+.demo-toggle,
+.invoice-heading,
+.invoice-actions,
+.dialog-title,
+.tools,
+.searchbar,
+.filters,
+.search,
+.eta-select,
+.original,
+.offer-content,
+.table-total,
+.results {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  height: 76px;
+}
+.identity {
+  font-weight: 770;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  gap: 8px;
+}
+.identity img {
+  margin-left: -3px;
+}
+.product-name {
+  font-size: 14px;
+  font-weight: 500;
+  border-left: 1px solid #d3dbe8;
+  padding-left: 21px;
+  margin-left: 22px;
+  color: var(--muted);
+}
+.profile {
+  margin-left: auto;
+  gap: 11px;
+  font-weight: 550;
+  font-size: 14px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  margin-right: -8px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #224fbf;
+  background: #e6eeff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 650;
+}
+.profile svg,
+.icon-btn {
+  color: var(--muted);
+}
+.company {
+  text-align: left;
+}
+.company small {
+  display: block;
+  color: var(--blue);
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.profile:hover,
+.icon-btn:hover {
+  background: #eaf0fa;
+  color: var(--blue);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: clamp(28px, 2.55vw, 35px);
+  font-weight: 690;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 660;
+}
+.titlebar {
+  justify-content: space-between;
+  padding-block: 32px 24px;
+}
+.title {
+  gap: 6px;
+}
+.copy {
+  position: relative;
+  display: inline-flex;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+}
+.tip:not(:empty) {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 5px);
+  right: 0;
+  background: var(--ink);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 11px;
+  border-radius: 7px;
+  width: max-content;
+  max-width: 200px;
+}
+.demo {
+  position: relative;
+  z-index: 5;
+}
+.demo-toggle,
+.eta-select,
+.search,
+.invoice-actions a {
+  border: 1px solid #d4ddeb;
+  background: white;
+  color: var(--secondary);
+  border-radius: 9px;
+}
+.demo-toggle {
+  padding: 0 13px;
+  gap: 9px;
+  height: 39px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.demo-toggle:hover,
+.demo-toggle[aria-expanded='true'],
+.invoice-actions a:hover,
+.eta-select:hover,
+.eta-select.selected {
+  background: var(--soft);
+  color: var(--blue);
+  border-color: #b9cef8;
+}
+.demo-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.scenarios {
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  background: white;
+  box-shadow:
+    0px 10px 44px #19366425,
+    0px 2px 6px #162e5412;
+  padding: 10px;
+  border-radius: 14px;
+  width: min(345px, 100vw - 32px);
+}
+.scenarios h2 {
+  font-size: 18px;
+  margin: 10px 10px 4px;
+}
+.scenarios p {
+  margin: 0 10px 13px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.scenarios button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 620;
+  border-radius: 8px;
+}
+.scenarios button:hover {
+  background: var(--canvas);
+}
+.scenarios button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--soft);
+}
+.scenarios small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 450;
+  margin-top: 2px;
+}
+.scenarios svg {
+  margin-left: auto;
+}
+.ordinal {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+dialog {
+  width: min(450px, 100% - 32px);
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #10224665;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.details {
+  padding: 24px;
+}
+.dialog-title {
+  justify-content: space-between;
+  gap: 6px;
+}
+.details dl {
+  margin: 20px 0;
+}
+.details dl > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.details dt,
+.details p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.details dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}

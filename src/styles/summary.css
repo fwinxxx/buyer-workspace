@@ -1,0 +1,258 @@
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(350px, 31%, 400px);
+  gap: 20px;
+}
+.status,
+.invoice,
+.items {
+  border-radius: 16px;
+}
+.status,
+.invoice {
+  display: flex;
+  flex-direction: column;
+}
+.status {
+  position: relative;
+  isolation: isolate;
+  background: #2058d8;
+  color: white;
+  padding: 31px 32px;
+  overflow: hidden;
+  justify-content: space-between;
+  gap: 30px;
+}
+.status::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/drawing.svg') no-repeat right 10px top 1px / auto 65%;
+}
+.progress-text {
+  max-width: 66%;
+}
+.progress-text h2 {
+  text-wrap: balance;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.024em;
+}
+.progress-text p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f2f6ff;
+}
+.pending-link {
+  color: white;
+  font-weight: 620;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  text-decoration: underline;
+  text-decoration-color: #bed3ff;
+  text-underline-offset: 4px;
+}
+.pending-link:hover {
+  text-decoration-color: white;
+}
+.pending-link:focus-visible {
+  outline-color: white;
+}
+.status ol {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+}
+.status li {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  position: relative;
+  flex: 1;
+}
+.status li:last-child {
+  flex: 0;
+}
+.marker {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.step-name {
+  margin-top: 9px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 510;
+}
+.done .marker,
+.active .marker {
+  background: white;
+  color: #174dcc;
+}
+.active .marker {
+  outline: 4px solid #ffffff36;
+}
+.done .marker svg {
+  stroke-width: 3;
+}
+.active .step-name {
+  font-weight: 680;
+}
+.future .marker {
+  border: 1px solid #bdceff;
+}
+.future {
+  color: #e0eaff;
+}
+.status li:not(:last-child)::after {
+  content: '';
+  height: 1px;
+  background: #95b9ff;
+  position: absolute;
+  top: 13px;
+  left: 36px;
+  right: 10px;
+}
+.status li.done::after {
+  background: white;
+  height: 2px;
+  top: 12px;
+}
+.invoice,
+.items {
+  background: white;
+  border: 1px solid var(--line);
+}
+.invoice {
+  padding: 22px 24px;
+}
+.invoice-heading {
+  justify-content: space-between;
+  gap: 8px;
+}
+.invoice-heading h2,
+.empty-invoice h2 {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 580;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #fff4db;
+  color: #915507;
+}
+.badge::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #dd860e;
+  border-radius: 50%;
+}
+.paid {
+  background: #e2f7ec;
+  color: #12643d;
+}
+.paid::before {
+  background: #159055;
+}
+.total {
+  font-size: 32px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 680;
+  margin: 10px 0 6px;
+}
+.invoice p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.invoice-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  gap: 9px;
+}
+.invoice-actions a,
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 9px;
+}
+.invoice-actions a {
+  width: 46px;
+}
+.download {
+  background: var(--blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 9px;
+  flex: 1;
+}
+.download:hover {
+  background: var(--hover);
+}
+.file-type {
+  font-size: 11px;
+  font-weight: 580;
+  border: 1px solid #ffffff75;
+  line-height: 16px;
+  border-radius: 4px;
+  padding-inline: 4px;
+}
+.invoice .training {
+  margin-top: 9px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.35;
+}
+.invoice .error {
+  color: #a32c21;
+  margin-top: 9px;
+}
+.empty-invoice {
+  justify-content: center;
+  gap: 12px;
+}
+.spin {
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes progress {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .done::after {
+    animation: progress 0.45s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}

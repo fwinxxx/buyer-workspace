@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none">
+  <defs>
+    <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0V18" stroke="#fff" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient>
+    <linearGradient id="wash" x2="0" y2="1"><stop stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="x"><path fill="url(#fade)" d="M0 0h320v180H0z"/></mask>
+    <mask id="y"><path fill="url(#wash)" d="M0 0h320v180H0z"/></mask>
+    <g id="socket">
+      <ellipse rx="17" ry="32"/><ellipse rx="15.2" ry="29.5"/>
+      <path d="M0-32h8a17 32 0 0 1 0 64H0M7-32a17 32 0 0 1 0 64m10-2a16 30 0 0 0 0-60M11-30h14a16 30 0 0 1 0 60H11M25-30l5 3a14 27 0 0 1 0 54l-5 3"/>
+      <path d="M5-28a15 30 0 0 0 0 56M8-25a14 30 0 0 0 0 50"/>
+    </g>
+  </defs>
+  <g mask="url(#y)"><g mask="url(#x)"><path d="M0 0h320v180H0z" fill="url(#paper)"/></g></g>
+  <g stroke="white" stroke-width="1.05" stroke-opacity=".56" transform="translate(108 124) rotate(-21)">
+    <use href="#socket"/>
+    <path d="M30 27h152a14 27 0 0 0 0-54h-52M30-27h38"/>
+    <ellipse cx="182" rx="14" ry="27" stroke-dasharray="3 3" opacity=".5"/>
+    <g transform="translate(51 -77) rotate(52) scale(.75)">
+      <use href="#socket"/>
+      <path d="M30 27h47l6-1m-53-53h74"/>
+    </g>
+    <path d="M70-30q18-6 29 2t16 19q8-16 12-18l9-1"/>
+    <g stroke-width=".8" stroke-opacity=".45">
+      <path stroke-dasharray="6 3 1 3" d="M-52 0h300M30-104l92 119"/>
+      <path d="M-36-32v64m-7 0h36m-36-64h36M-40-29l8-6m-8 70 8-6M0 35v20m182-24v24M-12 47h213M-4 51l8-8m174 8 8-8M203-27h30m-30 54h30m-9-61v69m-4-58 8-8m-8 62 8-8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,504 @@
+@media (max-width: 1180px) {
+  :root {
+    --gutter: 28px;
+  }
+  .tools {
+    gap: 14px;
+  }
+  .filters button {
+    padding-inline: 8px;
+  }
+  .progress-text {
+    max-width: 72%;
+  }
+  .status::before {
+    background-position: right -25px top -2px;
+  }
+  .status {
+    padding: 26px;
+  }
+  .number {
+    padding-left: 16px;
+  }
+  .delivery {
+    padding-left: 20px;
+  }
+  .original {
+    gap: 9px;
+  }
+  .original img {
+    width: 44px;
+    height: 44px;
+  }
+  .offer-content {
+    gap: 7px;
+  }
+  th.offered {
+    padding-left: 33px;
+  }
+  .search {
+    width: 205px;
+  }
+}
+@media (max-width: 1030px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px;
+  }
+  .invoice {
+    padding: 20px;
+  }
+  .progress-text {
+    max-width: 100%;
+  }
+  .status::before {
+    display: none;
+  }
+  .step-name {
+    font-size: 12px;
+  }
+  .tools {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 17px 20px;
+  }
+  .filters {
+    order: 1;
+  }
+  .searchbar {
+    margin-left: 0;
+  }
+  .tools h2 {
+    width: 100%;
+  }
+  .items {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding-inline: 6px;
+  }
+  .number {
+    padding-left: 13px;
+  }
+  .delivery {
+    padding: 12px;
+    width: 15%;
+  }
+  .original {
+    gap: 6px;
+  }
+  .original img {
+    width: 38px;
+    height: 38px;
+  }
+  th.offered {
+    padding-left: 29px;
+  }
+  .after-payment {
+    font-size: 11px;
+  }
+  .searchbar {
+    order: 2;
+    min-width: 0;
+  }
+}
+@media (max-width: 880px) {
+  :root {
+    --gutter: 20px;
+  }
+  .overview {
+    grid-template-columns: 1fr;
+  }
+  .status {
+    padding: 24px;
+    gap: 25px;
+  }
+  .progress-text {
+    max-width: 70%;
+  }
+  .status::before {
+    display: block;
+    background-size: auto 68%;
+    background-position: right top -1px;
+  }
+  .invoice {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 18px;
+    align-items: center;
+  }
+  .invoice-heading {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .total {
+    margin: 6px 0 3px;
+  }
+  .invoice-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    padding-top: 0;
+    margin-block: auto;
+    width: 249px;
+  }
+  .invoice .error,
+  .invoice .training {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .step-name {
+    font-size: 14px;
+  }
+  .tools {
+    gap: 13px;
+  }
+  .table-anchor {
+    margin-top: 16px;
+  }
+  .search {
+    width: 174px;
+  }
+  .items {
+    font-size: 14px;
+  }
+  table,
+  tbody,
+  td {
+    display: block;
+  }
+  thead,
+  .offer-content > svg {
+    display: none;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px 10px;
+    padding: 19px 22px;
+    border-top: 1px solid var(--line);
+  }
+  td {
+    border: none;
+    padding: 0;
+  }
+  td.number {
+    display: none;
+  }
+  .mobile-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 470;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  .requested,
+  .offered,
+  .delivery {
+    grid-column: 1/-1;
+    width: auto;
+  }
+  .requested {
+    margin-bottom: -8px;
+  }
+  .original {
+    gap: 12px;
+  }
+  .original img {
+    width: 52px;
+    height: 52px;
+  }
+  .offer-content {
+    padding-left: 64px;
+  }
+  .item-note {
+    margin-top: 2px;
+  }
+  .num {
+    width: auto;
+    text-align: left;
+  }
+  .num.subtotal {
+    text-align: right;
+  }
+  .num.subtotal .mobile-label {
+    justify-content: flex-end;
+  }
+  .delivery {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 0;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .delivery .mobile-label {
+    margin: 0;
+  }
+  .after-payment {
+    display: inline;
+    font-size: inherit;
+  }
+}
+@media (max-width: 760px) {
+  .product-name {
+    display: none;
+  }
+  .tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .filters button {
+    flex: 1;
+    min-height: 36px;
+  }
+  .search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .eta-select,
+  .search {
+    height: 42px;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+  .masthead {
+    height: 62px;
+  }
+  .identity {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .identity img {
+    width: 30px;
+    height: 30px;
+  }
+  .profile {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .company {
+    line-height: 1.22;
+  }
+  .company small {
+    font-size: 12px;
+  }
+  .avatar {
+    width: 31px;
+    height: 31px;
+    font-size: 11px;
+  }
+  .titlebar {
+    padding: 22px 0 16px;
+  }
+  h1 {
+    font-size: clamp(20px, 5.8vw, 28px);
+  }
+  .title {
+    gap: 0;
+  }
+  .title .icon-btn {
+    width: 28px;
+  }
+  .title .icon-btn svg {
+    width: 15px;
+  }
+  .demo-toggle {
+    height: 36px;
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .demo-toggle svg:first-child {
+    width: 16px;
+  }
+  .wide {
+    display: none;
+  }
+  .overview {
+    gap: 12px;
+  }
+  .status,
+  .invoice,
+  .items {
+    border-radius: 14px;
+  }
+  .status {
+    padding: 21px 18px;
+    gap: 22px;
+  }
+  .status::before {
+    background-size: 148px auto;
+    background-position: right -54px top 0;
+    opacity: 0.35;
+  }
+  .progress-text {
+    max-width: 100%;
+  }
+  .progress-text h2 {
+    font-size: clamp(18px, 5.1vw, 22px);
+  }
+  .progress-text p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .status ol {
+    gap: 0;
+  }
+  .marker {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+  .step-name {
+    white-space: normal;
+    font-size: clamp(11px, 3.05vw, 13px);
+    max-width: 94px;
+    line-height: 1.25;
+    margin-top: 8px;
+  }
+  .status li {
+    flex: 1 1 0;
+  }
+  .status li:nth-child(3) {
+    flex-grow: 1.56;
+  }
+  .status li:not(:last-child)::after {
+    left: 30px;
+    right: 8px;
+    top: 11px;
+  }
+  .invoice {
+    display: flex;
+    padding: 17px 18px;
+    align-items: stretch;
+  }
+  .invoice-heading {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .invoice-heading h2 {
+    font-size: 15px;
+  }
+  .invoice .training {
+    text-align: center;
+  }
+  .badge {
+    font-size: 12px;
+  }
+  .total {
+    font-size: 28px;
+    margin: 5px 0;
+  }
+  .invoice-actions {
+    width: 100%;
+    padding-top: 14px;
+  }
+  .table-anchor {
+    margin-top: 12px;
+  }
+  .tools {
+    padding: 18px 16px;
+    gap: 13px;
+  }
+  .tools h2 {
+    font-size: 19px;
+  }
+  .filters button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .filters span {
+    margin-left: 1px;
+  }
+  .searchbar {
+    gap: 7px;
+  }
+  .search,
+  .eta-select {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .search {
+    font-size: 13px;
+  }
+  .search input {
+    font-size: 16px;
+  }
+  .search input::placeholder {
+    font-size: 12px;
+  }
+  .results:not(:empty) {
+    padding: 0 16px 15px;
+  }
+  tbody tr {
+    padding: 17px 16px;
+  }
+  .table-total {
+    font-size: 13px;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 17px 16px;
+  }
+  .table-total strong {
+    font-size: 17px;
+  }
+  .details {
+    padding: 19px;
+  }
+  .details h2 {
+    font-size: 19px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --gutter: 10px;
+  }
+  .status,
+  .invoice,
+  .tools,
+  tbody tr {
+    padding-inline: 13px;
+  }
+  .company {
+    max-width: 145px;
+  }
+  .progress-text p {
+    font-size: 13px;
+  }
+  .demo-toggle svg:first-child,
+  .eta-select > svg:first-child {
+    display: none;
+  }
+  .search {
+    padding-inline: 6px;
+  }
+  .searchbar {
+    gap: 5px;
+  }
+  .filters button {
+    padding-inline: 3px;
+  }
+  .profile .avatar {
+    display: none;
+  }
+  .delivery {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
