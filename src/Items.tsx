@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { ArrowRight, Clock3, Search, SearchX, Truck, X, ChevronDown } from 'lucide-react'
 import {
   initialView,
   type View,
   filterItems,
   money,
+  needsSku,
   shortEta,
   summarize,
   type Filter,
@@ -18,7 +20,7 @@ function productName(value: string | null) {
   return value?.replace(/(\d) (мм|м)(?=\s|$|,)/g, '$1\u00a0$2')
 }
 
-function ProductRow({ item, separate }: { item: Item; separate: boolean }) {
+function ProductRow({ item, separate, showSku }: { item: Item; separate: boolean; showSku: boolean }) {
   const pending = item.unitPriceKopecks === null
   return (
     <tr className={pending ? 'unmatched' : ''}>
@@ -58,7 +60,7 @@ function ProductRow({ item, separate }: { item: Item; separate: boolean }) {
               <>
                 <span className="mobile-label">Предложение поставщика</span>
                 {productName(item.supplierName)}
-                <span className="item-note">{item.supplierSku}</span>
+                {showSku && <span className="item-note">Арт. {item.supplierSku}</span>}
               </>
             )}
           </div>
@@ -97,6 +99,7 @@ type ItemsProps = { items: Item[]; scenario: Scenario; view: View; onChange: (va
 
 export function Items({ items, scenario, view, onChange }: ItemsProps) {
   const { filter, query, eta } = view
+  const [showSku, setShowSku] = useState(false)
   const counts = { all: items.length, ...summarize(items) }
   const options = Array.from(new Set(items.flatMap((i) => (i.shippingEta ? [i.shippingEta] : []))))
   const visible = filterItems(items, filter, query, eta)
@@ -113,7 +116,15 @@ export function Items({ items, scenario, view, onChange }: ItemsProps) {
   return (
     <section className="items" aria-labelledby="items-heading">
       <div className="tools">
-        <h2 id="items-heading">Состав заявки</h2>
+        <div className="items-title">
+          <h2 id="items-heading">Состав заявки</h2>
+          {counts.matched > 0 && (
+            <label className="sku-option">
+              <input type="checkbox" checked={showSku} onChange={(e) => setShowSku(e.target.checked)} />
+              Артикулы
+            </label>
+          )}
+        </div>
         <div className="filters" role="group" aria-label="Статус позиций">
           {(Object.keys(filters) as Filter[]).map((value) => (
             <button key={value} aria-pressed={filter === value} onClick={() => changeFilter(value)}>
@@ -220,7 +231,12 @@ export function Items({ items, scenario, view, onChange }: ItemsProps) {
           </thead>
           <tbody>
             {visible.map((item) => (
-              <ProductRow key={item.id} item={item} separate={separate} />
+              <ProductRow
+                key={item.id}
+                item={item}
+                separate={separate}
+                showSku={showSku || needsSku(item, query)}
+              />
             ))}
           </tbody>
         </table>

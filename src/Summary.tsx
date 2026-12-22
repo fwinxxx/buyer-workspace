@@ -20,7 +20,7 @@ function Status({ scenario, count, showPending }: SummaryProps) {
           тройник DN160/110 45°
         </button>
         <br />
-        Пока от вас ничего не требуется.
+        Когда подбор завершится, проверьте предложение.
       </>
     ),
     offered: (
@@ -32,7 +32,7 @@ function Status({ scenario, count, showPending }: SummaryProps) {
     ),
     paid: (
       <>
-        Оплату за {count} позиций получили. Дальше соберём заказ.
+        Склад готовится к сборке заказа из {count} позиций.
         <br />
         Тройник DN160/110 подбираем отдельно.
       </>
@@ -184,11 +184,11 @@ function Invoice({ scenario, count, total }: SummaryProps) {
       <strong className="total">{money(total)}</strong>
       <p>
         {scenario === 'matching'
-          ? 'Счёт для сверки. После подбора тройника сумма заявки может измениться.'
+          ? 'После подбора тройника сумма заявки может измениться.'
           : 'Тройник DN160/110 в этот счёт не входит.'}
       </p>
       <DownloadInvoice />
-      <p className="training">№ {order.invoice.number} · Учебный счёт, не для оплаты</p>
+      <p className="invoice-note">Для сверки · Не для оплаты</p>
     </section>
   )
 }

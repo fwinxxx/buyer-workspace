@@ -108,7 +108,7 @@ header {
 .profile,
 .title,
 .titlebar,
-.demo-toggle,
+.stages-toggle,
 .invoice-heading,
 .invoice-actions,
 .dialog-title,
@@ -229,11 +229,11 @@ h2 {
   width: max-content;
   max-width: 200px;
 }
-.demo {
+.stages {
   position: relative;
   z-index: 5;
 }
-.demo-toggle,
+.stages-toggle,
 .eta-select,
 .search,
 .invoice-actions a {
@@ -242,15 +242,15 @@ h2 {
   color: var(--secondary);
   border-radius: 9px;
 }
-.demo-toggle {
+.stages-toggle {
   padding: 0 13px;
   gap: 9px;
   height: 39px;
   font-size: 14px;
   font-weight: 550;
 }
-.demo-toggle:hover,
-.demo-toggle[aria-expanded='true'],
+.stages-toggle:hover,
+.stages-toggle[aria-expanded='true'],
 .invoice-actions a:hover,
 .eta-select:hover,
 .eta-select.selected {
@@ -258,10 +258,10 @@ h2 {
   color: var(--blue);
   border-color: #b9cef8;
 }
-.demo-toggle[aria-expanded='true'] svg:last-child {
+.stages-toggle[aria-expanded='true'] svg:last-child {
   transform: rotate(180deg);
 }
-.scenarios {
+.stage-list {
   max-height: calc(100dvh - 150px);
   overflow-y: auto;
   position: absolute;
@@ -275,16 +275,7 @@ h2 {
   border-radius: 14px;
   width: min(345px, 100vw - 32px);
 }
-.scenarios h2 {
-  font-size: 18px;
-  margin: 10px 10px 4px;
-}
-.scenarios p {
-  margin: 0 10px 13px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.scenarios button {
+.stage-list button {
   display: flex;
   align-items: center;
   width: 100%;
@@ -295,32 +286,33 @@ h2 {
   font-weight: 620;
   border-radius: 8px;
 }
-.scenarios button:hover {
+.stage-list button:hover {
   background: var(--canvas);
 }
-.scenarios button[aria-pressed='true'] {
+.stage-list button[aria-pressed='true'] {
   color: var(--blue);
   background: var(--soft);
 }
-.scenarios small {
+.stage-list small {
   display: block;
   font-size: 12px;
   color: var(--muted);
   font-weight: 450;
   margin-top: 2px;
 }
-.scenarios svg {
+.stage-list svg {
   margin-left: auto;
 }
-.ordinal {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
+.stage-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -4px 0 14px;
   font-size: 13px;
+  color: var(--muted);
+}
+main {
+  padding-bottom: 40px;
 }
 dialog {
   width: min(450px, 100% - 32px);
@@ -343,14 +335,17 @@ body:has(dialog[open]) {
   gap: 6px;
 }
 .details dl {
-  margin: 20px 0;
+  margin: 16px 0 0;
+}
+.details dl > div:last-child {
+  border: none;
+  padding-bottom: 0;
 }
 .details dl > div {
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
 }
-.details dt,
-.details p {
+.details dt {
   font-size: 13px;
   color: var(--muted);
 }

@@ -10,6 +10,29 @@
   padding: 21px 24px;
   gap: 22px;
 }
+.items-title,
+.sku-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.items-title {
+  gap: 18px;
+}
+.sku-option {
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.sku-option input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
 .filters {
   padding: 3px;
   border-radius: 9px;
@@ -248,10 +271,4 @@ tbody tr:hover {
 }
 .mobile-label {
   display: none;
-}
-footer {
-  font-size: 13px;
-  text-align: center;
-  color: var(--muted);
-  padding: 22px 0 32px;
 }

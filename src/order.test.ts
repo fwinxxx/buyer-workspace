@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { filterItems, getScenario, itemsFor, money, order, scenarios, summarize } from './order'
+import {
+  filterItems,
+  getScenario,
+  itemsFor,
+  money,
+  needsSku,
+  order,
+  scenarios,
+  summarize,
+} from './order'
 
 const items = itemsFor('matching')
 describe('Сверка предложения', () => {
@@ -44,6 +53,12 @@ describe('Сверка предложения', () => {
       { matched: 2, total: 6594200 },
     ])
     expect(summarize(items).total).toBe(order.totalKopecks)
+  })
+  it('раскрывает артикул только когда он объясняет совпадение', () => {
+    expect(needsSku(items[0], 'Sinikon demo001')).toBe(true)
+    expect(needsSku(items[0], 'Труба DN110')).toBe(false)
+    expect(needsSku(items[0], '3')).toBe(false)
+    expect(needsSku(items[9], 'Тройник')).toBe(false)
   })
   it('ищет по словам в обоих названиях и артикулу с учётом фильтра', () => {
     expect(filterItems(items, 'all', '  СИНИКОН  ', '')).toEqual([])

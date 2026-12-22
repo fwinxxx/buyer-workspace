@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, Copy, MonitorPlay, X } from 'lucide-react'
+import { Check, ChevronDown, Copy, History, X } from 'lucide-react'
 import { order, scenarios, type Scenario } from './order'
 
 export function CopyButton({ value, label }: { value: string; label: string }) {
@@ -90,14 +90,19 @@ export function Header() {
               </div>
             ))}
           </dl>
-          <p>{payer.note}</p>
         </div>
       </dialog>
     </header>
   )
 }
 
-export function Demo({ scenario, onChange }: { scenario: Scenario; onChange: (s: Scenario) => void }) {
+export function OrderStages({
+  scenario,
+  onChange,
+}: {
+  scenario: Scenario
+  onChange: (s: Scenario) => void
+}) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -117,7 +122,7 @@ export function Demo({ scenario, onChange }: { scenario: Scenario; onChange: (s:
   }
   return (
     <div
-      className="demo"
+      className="stages"
       ref={root}
       onBlur={(e) => {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
@@ -127,25 +132,29 @@ export function Demo({ scenario, onChange }: { scenario: Scenario; onChange: (s:
       }}
     >
       <button
-        className="demo-toggle"
+        className="stages-toggle"
         aria-expanded={open}
-        aria-controls="scenarios"
+        aria-controls="stage-list"
         ref={toggle}
         onClick={(e) => {
           e.currentTarget.focus({ preventScroll: true })
           setOpen(!open)
         }}
       >
-        <MonitorPlay size={18} />
+        <History size={18} />
         <span>
-          Демо<span className="wide">-сценарии</span>
+          Этапы<span className="wide"> заявки</span>
         </span>
         <ChevronDown size={15} />
       </button>
-      <div id="scenarios" hidden={!open} className="scenarios">
-        <h2>Сценарии заявки</h2>
-        <p>Переключение меняет только демо.</p>
-        {(Object.keys(scenarios) as Scenario[]).map((key, index) => {
+      <div
+        id="stage-list"
+        hidden={!open}
+        className="stage-list"
+        role="group"
+        aria-label="Просмотр этапов"
+      >
+        {(Object.keys(scenarios) as Scenario[]).map((key) => {
           const option = scenarios[key]
           return (
             <button
@@ -156,7 +165,6 @@ export function Demo({ scenario, onChange }: { scenario: Scenario; onChange: (s:
                 close()
               }}
             >
-              <span className="ordinal">{index + 1}</span>
               <span>
                 {option.title}
                 <small>{option.detail}</small>

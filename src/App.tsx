@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CopyButton, Demo, Header } from './Controls'
+import { CopyButton, Header, OrderStages } from './Controls'
 import { Summary } from './Summary'
 import { Items } from './Items'
 import { initialView, getScenario, itemsFor, order, summarize, type Scenario } from './order'
@@ -45,16 +45,21 @@ export function App() {
             <h1>Заявка №{order.number}</h1>
             <CopyButton value={order.number} label="Скопировать номер заявки" />
           </div>
-          <Demo scenario={scenario} onChange={select} />
+          <OrderStages scenario={scenario} onChange={select} />
         </div>
+        {scenario !== 'matching' && (
+          <div className="stage-preview">
+            <span>Просмотр этапа</span>
+            <button className="link" onClick={() => select('matching')}>
+              К текущему этапу
+            </button>
+          </div>
+        )}
         <Summary scenario={scenario} count={matched} total={total} showPending={showPending} />
         <div ref={table} className="table-anchor" tabIndex={-1}>
           <Items items={items} scenario={scenario} view={view} onChange={setView} />
         </div>
       </main>
-      <footer className="container">
-        Учебная заявка. Изображения товаров условные, размеры не в масштабе.
-      </footer>
     </>
   )
 }

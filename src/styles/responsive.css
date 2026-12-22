@@ -40,6 +40,19 @@
     width: 205px;
   }
 }
+@media (min-width: 1031px) and (max-width: 1180px) {
+  .items-title {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+  }
+  .items-title h2 {
+    font-size: 18px;
+  }
+  .tools {
+    padding: 13px 20px;
+  }
+}
 @media (max-width: 1030px) {
   .overview {
     grid-template-columns: minmax(0, 1fr) 320px;
@@ -68,7 +81,8 @@
   .searchbar {
     margin-left: 0;
   }
-  .tools h2 {
+  .items-title {
+    justify-content: space-between;
     width: 100%;
   }
   .items {
@@ -128,6 +142,10 @@
     column-gap: 18px;
     align-items: center;
   }
+  .empty-invoice {
+    display: flex;
+    align-items: flex-start;
+  }
   .invoice-heading {
     justify-content: flex-start;
     gap: 14px;
@@ -143,7 +161,7 @@
     width: 249px;
   }
   .invoice .error,
-  .invoice .training {
+  .invoice .invoice-note {
     grid-column: 1/-1;
     text-align: left;
   }
@@ -312,13 +330,13 @@
   .title .icon-btn svg {
     width: 15px;
   }
-  .demo-toggle {
+  .stages-toggle {
     height: 36px;
     font-size: 13px;
     gap: 5px;
     padding-inline: 9px;
   }
-  .demo-toggle svg:first-child {
+  .stages-toggle svg:first-child {
     width: 16px;
   }
   .wide {
@@ -391,7 +409,7 @@
   .invoice-heading h2 {
     font-size: 15px;
   }
-  .invoice .training {
+  .invoice .invoice-note {
     text-align: center;
   }
   .badge {
@@ -461,9 +479,6 @@
   .details h2 {
     font-size: 19px;
   }
-  footer {
-    font-size: 12px;
-  }
 }
 @media (max-width: 380px) {
   :root {
@@ -481,7 +496,7 @@
   .progress-text p {
     font-size: 13px;
   }
-  .demo-toggle svg:first-child,
+  .stages-toggle svg:first-child,
   .eta-select > svg:first-child {
     display: none;
   }

@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
-async function selectScenario(page: Page, number: number) {
-  await page.getByRole('button', { name: /^Демо/ }).click()
+async function selectScenario(page: Page, title: string) {
+  await page.getByRole('button', { name: /^Этапы/ }).click()
   await page
-    .locator('#scenarios')
-    .getByRole('button', { name: new RegExp('^' + number + ' ') })
+    .getByRole('group', { name: 'Просмотр этапов' })
+    .getByRole('button', { name: new RegExp('^' + title) })
     .click()
 }
 test.beforeEach(async ({ page }) => {
@@ -29,11 +29,11 @@ test('Полная заявка, незавершённая строка и во
   await expect(page.locator('.total')).toHaveText('131 786 ₽')
   await page.getByRole('button', { name: 'Сбросить' }).click()
   await expect(rows).toHaveCount(10)
-  await selectScenario(page, 1)
+  await selectScenario(page, 'Заявка принята')
   await page.goBack()
   await expect(rows).toHaveCount(10)
-  await selectScenario(page, 3)
-  await selectScenario(page, 2)
+  await selectScenario(page, 'Предложение готово')
+  await selectScenario(page, 'Подбираем товары')
   await expect(rows).toHaveCount(10)
 })
 
@@ -45,6 +45,8 @@ test('Поиск по двум названиям и артикулу, пуст�
   for (const q of ['НПВХ', 'Sinikon', 'demo-009']) {
     await search.fill(q)
     await expect(rows).toHaveCount(q === 'НПВХ' ? 2 : 1)
+    if (q === 'demo-009') await expect(rows).toContainText('DEMO-009')
+    else await expect(rows.first()).not.toContainText('DEMO-')
   }
   await search.fill('нет такого товара')
   await expect(page.getByText('Ничего не найдено')).toBeVisible()
@@ -78,27 +80,43 @@ test('Реквизиты, закрытие и возврат фокуса', asyn
   await expect(trigger).toBeFocused()
 })
 
-test('Демо меняет обработку и оплату независимо, сохраняется в URL', async ({ page }) => {
-  await selectScenario(page, 1)
+test('Обработка и оплата независимы, этап сохраняется в URL', async ({ page }) => {
+  await selectScenario(page, 'Заявка принята')
   await expect(page.getByText('Счёт ещё не выставлен')).toBeVisible()
   await expect(page.locator('tbody')).not.toContainText('₽')
   await expect(page.locator('.download')).toHaveCount(0)
-  await selectScenario(page, 3)
+  await selectScenario(page, 'Предложение готово')
   const stage = page.locator('[aria-current="step"]')
   await expect(stage).toContainText('Предложение')
   await expect(page.locator('.badge')).toHaveText('Не оплачен')
-  await selectScenario(page, 4)
+  await selectScenario(page, 'Оплата получена')
   await expect(stage).toContainText('Предложение')
   await expect(page.locator('.badge')).toHaveText('Оплачен')
   await page.reload()
   await expect(page.locator('.badge')).toHaveText('Оплачен')
-  await selectScenario(page, 5)
+  await selectScenario(page, 'Готовим к отгрузке')
   await expect(stage).toContainText('Отгрузка')
   await page.goBack()
   await expect(stage).toContainText('Предложение')
-  await selectScenario(page, 2)
+  await selectScenario(page, 'Подбираем товары')
   await expect(page.locator('.badge')).toHaveText('Не оплачен')
   await expect(page.locator('tbody tr')).toHaveCount(10)
+})
+
+test('Просмотр этапов и артикулов без изменения заявки', async ({ page }) => {
+  const sku = page.getByRole('checkbox', { name: 'Артикулы' })
+  const rows = page.locator('tbody')
+  await expect(page.locator('main')).not.toContainText(/Демо|Учебная заявка|в масштабе|DEMO-/i)
+  await sku.check()
+  await expect(rows).toContainText('DEMO-001')
+  await selectScenario(page, 'Оплата получена')
+  await expect(page.getByText('Просмотр этапа', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'К текущему этапу' }).click()
+  await expect(page.getByRole('heading', { name: 'Подобрано 9 из 10 позиций' })).toBeVisible()
+  await expect(page.getByText('Просмотр этапа', { exact: true })).not.toBeVisible()
+  await expect(sku).toBeChecked()
+  await sku.uncheck()
+  await expect(rows).not.toContainText('DEMO-001')
 })
 
 test('Скачивается подлинный PDF сборки, просмотр ведёт на тот же файл', async ({ page, request }) => {
@@ -143,12 +161,16 @@ test('Нет горизонтальной прокрутки и потерянн
     .toBe(10)
   const sizes =
     testInfo.project.name !== 'desktop'
-      ? [320, 360, 390, 430, 640, 768]
-      : [881, 960, 1024, 1031, 1200, 1440]
+      ? [320, 360, 380, 381, 390, 430, 640, 641, 768, 880]
+      : [881, 960, 1024, 1030, 1031, 1120, 1180, 1181, 1200, 1440]
+  await page.getByRole('checkbox', { name: 'Артикулы' }).check()
   for (const width of sizes) {
     await page.setViewportSize({ width, height: 900 })
     const problems = await page.evaluate(() =>
-      [document.documentElement, ...document.querySelectorAll('tr,th,td,li,.tools,.filters,.status')]
+      [
+        document.documentElement,
+        ...document.querySelectorAll('tr,th,td,li,.tools,.filters,.status,.titlebar,.items-title'),
+      ]
         .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
         .map((el) => el.tagName + '.' + el.className),
     )
@@ -159,12 +181,21 @@ test('Нет горизонтальной прокрутки и потерянн
   }
 })
 
+test('До подбора пояснение под заголовком счёта на планшете', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  await selectScenario(page, 'Заявка принята')
+  const box = page.locator('.empty-invoice')
+  const heading = await box.getByRole('heading').boundingBox()
+  const message = await box.locator('p').boundingBox()
+  expect(message!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height)
+})
+
 test('Закрытие меню по Escape, поиск без цены и очистка', async ({ page }) => {
-  const demo = page.getByRole('button', { name: /^Демо/ })
-  await demo.click()
-  await expect(demo).toHaveAttribute('aria-expanded', 'true')
+  const menu = page.getByRole('button', { name: /^Этапы/ })
+  await menu.click()
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
   await page.keyboard.press('Escape')
-  await expect(demo).toHaveAttribute('aria-expanded', 'false')
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
   const search = page.getByRole('searchbox')
   await search.fill('DN160/110')
   await expect(page.locator('.table-total')).toHaveText('Стоимость пока неизвестна')

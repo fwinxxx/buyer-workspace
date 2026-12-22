@@ -11,20 +11,20 @@ export const stages = ['Принята', 'Подбор', 'Предложение
 
 // Снимки одной заявки. Состояние счёта может измениться независимо от этапа.
 export const scenarios = {
-  received: { stage: 0, payment: 'none', title: 'Заявка принята', detail: 'Ждём начала подбора' },
+  received: { stage: 0, payment: 'none', title: 'Заявка принята', detail: '10 позиций без предложения' },
   matching: {
     stage: 1,
     payment: 'unpaid',
     title: 'Подбираем товары',
-    detail: '9 из 10 позиций · исходные данные',
+    detail: 'Сейчас · подобрано 9 из 10 позиций',
   },
   offered: { stage: 2, payment: 'unpaid', title: 'Предложение готово', detail: 'Счёт ожидает оплаты' },
-  paid: { stage: 2, payment: 'paid', title: 'Предложение готово', detail: 'Оплата подтверждена' },
+  paid: { stage: 2, payment: 'paid', title: 'Оплата получена', detail: 'Ждём начала сборки' },
   shipping: {
     stage: 3,
     payment: 'paid',
     title: 'Готовим к отгрузке',
-    detail: 'Комплектация оплаченных товаров',
+    detail: 'Собираем 9 оплаченных позиций',
   },
 } as const
 export type Scenario = keyof typeof scenarios
@@ -78,8 +78,18 @@ const normalize = (text: string) =>
     .replace(/(dn|ду)\s*/g, 'dn')
     .replace(/[-–]/g, '')
 
+const searchTerms = (query: string) => normalize(query.trim()).split(/\s+/).filter(Boolean)
+
+// Если по названию строку было бы не найти, покажем совпавший артикул.
+export function needsSku(item: Item, query: string) {
+  if (!item.supplierSku || !query.trim()) return false
+  const names = normalize([item.clientName, item.supplierName].join(' '))
+  const sku = normalize(item.supplierSku)
+  return searchTerms(query).some((term) => !names.includes(term) && sku.includes(term))
+}
+
 export function filterItems(items: Item[], filter: Filter, query: string, eta: string) {
-  const terms = normalize(query.trim()).split(/\s+/)
+  const terms = searchTerms(query)
   return items.filter((item) => {
     if (filter !== 'all' && item.status !== filter) return false
     if (eta && item.shippingEta !== eta) return false
